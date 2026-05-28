@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="Rohan Vishwanath — Senior Solutions Engineer specializing in API integrations, partner onboarding, and payment platforms."/>
+<meta property="og:title" content="Rohan Vishwanath · Solutions Engineer"/>
+<meta property="og:description" content="5+ years building post-sale integrations for Fiserv, Hotels.com, and global streaming platforms."/>
+<meta property="og:type" content="website"/>
+<title>Rohan Vishwanath · Solutions Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ─────────────────────────────────────────────────────────────
+   RESET & TOKENS
+───────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  /* Contra-inspired palette: cream base, ink text, coral accent */
+  --bg:       #F7F5F2;
+  --bg2:      #FFFFFF;
+  --bg3:      #EEEAE4;
+  --ink:      #1A1714;
+  --ink2:     #3D3830;
+  --ink3:     #7A7570;
+  --coral:    #E85D3F;
+  --coral2:   #FF7A5C;
+  --sage:     #4A7C6F;
+  --sky:      #3D6B9E;
+  --border:   #E2DDD6;
+  --border2:  #CCC7BF;
+  --card:     #FFFFFF;
+  --tag-bg:   #F0EDE8;
+  --tag-ink:  #4A4540;
+
+  --sora: 'Sora', sans-serif;
+  --serif: 'DM Serif Display', serif;
+  --mono: 'DM Mono', monospace;
+
+  --radius: 16px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 3px rgba(26,23,20,0.06), 0 4px 16px rgba(26,23,20,0.04);
+  --shadow-hover: 0 4px 12px rgba(26,23,20,0.1), 0 12px 40px rgba(26,23,20,0.08);
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sora);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   LAYOUT HELPERS
+───────────────────────────────────────────────────────────── */
+.container { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+
+/* ─────────────────────────────────────────────────────────────
+   NAV
+───────────────────────────────────────────────────────────── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(247,245,242,0.88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+}
+.nav-inner {
+  max-width: 1120px; margin: 0 auto;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; color: var(--ink);
+}
+.nav-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), var(--coral2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--sora); font-size: 14px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+.nav-name { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+  font-size: 13px; font-weight: 500; color: var(--ink2);
+  text-decoration: none; padding: 7px 14px; border-radius: 8px;
+  transition: var(--transition);
+  letter-spacing: 0.01em;
+}
+.nav-links a:hover { background: var(--bg3); color: var(--ink); }
+.nav-cta {
+  background: var(--ink) !important; color: #fff !important;
+  border-radius: 100px !important; padding: 8px 20px !important;
+}
+.nav-cta:hover { background: var(--ink2) !important; }
+
+/* ─────────────────────────────────────────────────────────────
+   HERO
+───────────────────────────────────────────────────────────── */
+.hero {
+  padding: 80px 32px 64px;
+  max-width: 1120px; margin: 0 auto;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  align-items: start;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232, 93, 63, 0.08);
+  border: 1px solid rgba(232, 93, 63, 0.2);
+  color: var(--coral);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--coral);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+.hero-name {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 60px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.hero-title {
+  font-size: 18px; font-weight: 500;
+  color: var(--ink2);
+  margin-bottom: 20px;
+}
+.hero-title span { color: var(--coral); }
+
+.hero-summary {
+  font-size: 16px; font-weight: 300; line-height: 1.75;
+  color: var(--ink2);
+  max-width: 560px;
+  margin-bottom: 36px;
+}
+.hero-summary strong { color: var(--ink); font-weight: 600; }
+
+.hero-links { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 44px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none;
+  font-family: var(--sora);
+  font-size: 13px; font-weight: 600;
+  border-radius: 100px;
+  padding: 11px 24px;
+  transition: var(--transition);
+  letter-spacing: 0.01em;
+  cursor: pointer; border: none;
+}
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: var(--ink2); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(26,23,20,0.2); }
+.btn-secondary { background: var(--bg2); color: var(--ink); border: 1.5px solid var(--border2); }
+.btn-secondary:hover { border-color: var(--ink2); transform: translateY(-1px); box-shadow: var(--shadow); }
+.btn-coral { background: var(--coral); color: #fff; }
+.btn-coral:hover { background: var(--coral2); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(232,93,63,0.3); }
+
+.hero-stats {
+  display: flex; gap: 28px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+}
+.hstat { }
+.hstat-n {
+  font-family: var(--serif);
+  font-size: 32px; line-height: 1;
+  color: var(--coral);
+  margin-bottom: 3px;
+}
+.hstat-l {
+  font-size: 12px; font-weight: 500;
+  color: var(--ink3);
+  letter-spacing: 0.03em;
+}
+
+/* Hero card (right side) */
+.hero-card {
+  width: 300px;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.hero-card-header {
+  background: linear-gradient(135deg, #1A1714 0%, #3D3830 100%);
+  padding: 32px 24px 24px;
+  position: relative;
+  text-align: center;
+}
+.hero-card-avatar {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--coral), var(--coral2));
+  border: 3px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--sora); font-size: 28px; font-weight: 700; color: #fff;
+  margin: 0 auto 14px;
+}
+.hero-card-name {
+  font-size: 16px; font-weight: 700; color: #fff;
+  margin-bottom: 3px;
+}
+.hero-card-role { font-size: 12px; color: rgba(255,255,255,0.55); font-weight: 400; }
+.hero-card-body { padding: 20px; }
+.hero-card-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px; color: var(--ink2);
+}
+.hero-card-row:last-child { border-bottom: none; }
+.hero-card-icon {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--tag-bg);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; flex-shrink: 0;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SKILLS MARQUEE
+───────────────────────────────────────────────────────────── */
+.marquee-wrap {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+  padding: 14px 0;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex; gap: 0;
+  animation: scroll 35s linear infinite;
+  width: max-content;
+}
+.marquee-track:hover { animation-play-state: paused; }
+@keyframes scroll { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+.m-pill {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0 20px;
+  font-family: var(--sora); font-size: 13px; font-weight: 500;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.m-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--coral); flex-shrink: 0; }
+
+/* ─────────────────────────────────────────────────────────────
+   SECTION HEADERS
+───────────────────────────────────────────────────────────── */
+.section { padding: 80px 0; }
+.section-header { margin-bottom: 48px; }
+.section-label {
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--coral); margin-bottom: 10px;
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.5vw, 38px);
+  line-height: 1.15; letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.section-title em { font-style: italic; color: var(--ink2); }
+.section-desc {
+  font-size: 15px; font-weight: 300; color: var(--ink3);
+  max-width: 480px; margin-top: 10px; line-height: 1.75;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   EXPERIENCE CARDS
+───────────────────────────────────────────────────────────── */
+.exp-list { display: flex; flex-direction: column; gap: 20px; }
+
+.exp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.exp-card:hover { box-shadow: var(--shadow-hover); border-color: var(--border2); transform: translateY(-2px); }
+
+.exp-card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+}
+.exp-header-left { display: flex; align-items: center; gap: 16px; }
+.exp-logo {
+  width: 44px; height: 44px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: #fff;
+  flex-shrink: 0;
+}
+.exp-logo.inspire { background: linear-gradient(135deg, #E85D3F, #FF9A7A); }
+.exp-logo.cognizant { background: linear-gradient(135deg, #0033A0, #4A7FC1); }
+.exp-logo.expedia { background: linear-gradient(135deg, #00355F, #006EB7); }
+
+.exp-company { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.2; }
+.exp-role { font-size: 13px; font-weight: 400; color: var(--ink2); margin-top: 2px; }
+.exp-meta { text-align: right; flex-shrink: 0; }
+.exp-period {
+  font-family: var(--mono); font-size: 11px; color: var(--ink3);
+  background: var(--tag-bg); border: 1px solid var(--border);
+  padding: 4px 10px; border-radius: 6px; display: inline-block;
+  margin-bottom: 4px;
+}
+.exp-loc { font-size: 12px; color: var(--ink3); }
+
+.exp-card-body { padding: 24px 28px; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.exp-bullets li {
+  font-size: 14px; line-height: 1.7; color: var(--ink2);
+  padding-left: 20px; position: relative;
+}
+.exp-bullets li::before {
+  content: '';
+  position: absolute; left: 0; top: 10px;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--coral); opacity: 0.7;
+}
+.exp-bullets li strong { color: var(--ink); font-weight: 600; }
+
+.exp-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+.tag {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  color: var(--tag-ink); background: var(--tag-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 10px;
+  letter-spacing: 0.03em;
+  transition: var(--transition);
+}
+.tag:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.tag.accent { background: rgba(232,93,63,0.08); color: var(--coral); border-color: rgba(232,93,63,0.2); }
+
+/* ─────────────────────────────────────────────────────────────
+   PROJECT CARDS
+───────────────────────────────────────────────────────────── */
+.proj-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+  display: flex; flex-direction: column;
+  transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+.proj-card:hover { box-shadow: var(--shadow-hover); border-color: var(--border2); transform: translateY(-3px); }
+.proj-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--coral), var(--coral2));
+  opacity: 0; transition: opacity 0.25s;
+}
+.proj-card:hover::before { opacity: 1; }
+
+.proj-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: var(--tag-bg); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 18px;
+}
+.proj-name { font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; line-height: 1.3; }
+.proj-desc { font-size: 14px; line-height: 1.7; color: var(--ink2); font-weight: 300; flex: 1; margin-bottom: 20px; }
+.proj-metric-row { display: flex; align-items: center; gap: 10px; }
+.proj-metric {
+  font-family: var(--mono); font-size: 20px; font-weight: 500;
+  color: var(--coral);
+}
+.proj-metric-label { font-size: 12px; color: var(--ink3); }
+
+/* ─────────────────────────────────────────────────────────────
+   SKILLS GRID
+───────────────────────────────────────────────────────────── */
+.skills-section {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.skill-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition: var(--transition);
+}
+.skill-card:hover { box-shadow: var(--shadow); border-color: var(--border2); }
+.skill-card-title {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--ink3);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.skill-card-title::before {
+  content: '';
+  width: 3px; height: 14px;
+  background: var(--coral);
+  border-radius: 2px;
+}
+.skill-chip-list { display: flex; flex-wrap: wrap; gap: 7px; }
+.skill-chip {
+  font-size: 12px; font-weight: 500; color: var(--ink2);
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 11px;
+  transition: var(--transition);
+}
+.skill-chip:hover { background: var(--ink); color: #fff; border-color: var(--ink); cursor: default; }
+
+/* ─────────────────────────────────────────────────────────────
+   FEATURED METRICS STRIP
+───────────────────────────────────────────────────────────── */
+.metrics-strip {
+  background: var(--ink);
+  padding: 56px 0;
+}
+.metrics-inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+.metric-block {
+  padding: 28px 36px;
+  border-right: 1px solid rgba(255,255,255,0.07);
+  text-align: center;
+}
+.metric-block:last-child { border-right: none; }
+.metric-num {
+  font-family: var(--serif);
+  font-size: 42px; line-height: 1;
+  color: var(--coral2);
+  margin-bottom: 6px;
+}
+.metric-lbl {
+  font-size: 13px; font-weight: 400;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.02em;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   EDUCATION
+───────────────────────────────────────────────────────────── */
+.edu-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px;
+  display: flex; align-items: flex-start; gap: 20px;
+}
+.edu-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--ink), #3D3830);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.edu-school { font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.edu-degree { font-size: 15px; font-weight: 400; color: var(--ink2); margin-bottom: 6px; }
+.edu-meta { font-family: var(--mono); font-size: 12px; color: var(--ink3); }
+
+/* ─────────────────────────────────────────────────────────────
+   CONTACT
+───────────────────────────────────────────────────────────── */
+.contact-section {
+  background: linear-gradient(135deg, #1A1714 0%, #2A2420 100%);
+  padding: 96px 32px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.contact-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(232,93,63,0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+.contact-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--coral2);
+  margin-bottom: 16px;
+}
+.contact-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.1; letter-spacing: -0.02em;
+  color: #fff; margin-bottom: 16px;
+}
+.contact-sub { font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.5); margin-bottom: 44px; }
+.contact-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.contact-info {
+  margin-top: 44px; display: flex; gap: 32px;
+  justify-content: center; flex-wrap: wrap;
+}
+.contact-item {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 13px; color: rgba(255,255,255,0.4);
+}
+
+/* ─────────────────────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────────────────────── */
+footer {
+  background: var(--ink);
+  padding: 24px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); font-family: var(--mono); }
+.footer-links { display: flex; gap: 20px; }
+.footer-links a { font-size: 13px; color: rgba(255,255,255,0.3); text-decoration: none; transition: color .2s; }
+.footer-links a:hover { color: var(--coral2); }
+
+/* ─────────────────────────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────────────────────────── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+.reveal.d1 { transition-delay: 0.08s; }
+.reveal.d2 { transition-delay: 0.16s; }
+.reveal.d3 { transition-delay: 0.24s; }
+.reveal.d4 { transition-delay: 0.32s; }
+
+/* ─────────────────────────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────────────────────────── */
+@media(max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .metrics-inner { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width: 640px) {
+  .container { padding: 0 20px; }
+  .hero { padding: 48px 20px 40px; }
+  nav { padding: 0 20px; }
+  .nav-links a:not(.nav-cta) { display: none; }
+  .section { padding: 56px 0; }
+  .metrics-inner { grid-template-columns: 1fr 1fr; }
+  .metric-block { padding: 22px 20px; }
+  .exp-card-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .exp-meta { text-align: left; }
+  .grid-3 { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 12px; text-align: center; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   SMALL EXTRAS
+───────────────────────────────────────────────────────────── */
+.divider { height: 1px; background: var(--border); margin: 0; }
+.text-coral { color: var(--coral); }
+.fw-7 { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#">
+      <div class="nav-avatar">RV</div>
+      <span class="nav-name">Rohan Vishwanath</span>
+    </a>
+    <div class="nav-links">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="btn btn-primary nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Open to Opportunities</div>
+      <h1 class="hero-name">Rohan<br/>Vishwanath</h1>
+      <p class="hero-title">Senior Solutions Engineer <span>·</span> Plano, TX</p>
+      <p class="hero-summary">
+        <strong>5+ years</strong> providing post-sale technical consulting and API integration guidance for 
+        financial institutions and global platforms. Onboarded <strong>Fiserv</strong> across Arby's, Sonic, 
+        and BWW. Built cross-border payment APIs for <strong>Hotels.com</strong> across 40+ countries.
+      </p>
+      <div class="hero-links">
+        <a href="mailto:vishrohan22@gmail.com" class="btn btn-primary">✉ Email me</a>
+        <a href="https://linkedin.com/in/vishwanath-rohan" class="btn btn-secondary" target="_blank">in LinkedIn</a>
+        <a href="tel:+19452653572" class="btn btn-secondary">☏ Call</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat">
+          <div class="hstat-n">40+</div>
+          <div class="hstat-l">Countries integrated</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">99.9%</div>
+          <div class="hstat-l">Duplicate order elimination</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">60%</div>
+          <div class="hstat-l">MTTR reduction</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-n">5+</div>
+          <div class="hstat-l">Years experience</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile card -->
+    <div class="hero-card reveal d2">
+      <div class="hero-card-header">
+        <div class="hero-card-avatar">RV</div>
+        <div class="hero-card-name">Rohan Vishwanath</div>
+        <div class="hero-card-role">Sr. Solutions Engineer</div>
+      </div>
+      <div class="hero-card-body">
+        <div class="hero-card-row">
+          <div class="hero-card-icon">📍</div>
+          <span>Plano, TX</span>
+        </div>
+        <div class="hero-card-row">
+          <div class="hero-card-icon">🏢</div>
+          <span>Inspire Brands</span>
+        </div>
+        <div class="hero-card-row">
+          <div class="hero-card-icon">🎓</div>
+          <span>M.S. IT Management</span>
+        </div>
+        <div class="hero-card-row">
+          <div class="hero-card-icon">💳</div>
+          <span>Payments &amp; API Platforms</span>
+        </div>
+        <div class="hero-card-row">
+          <div class="hero-card-icon">🌐</div>
+          <span>40+ Country Integrations</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SKILLS MARQUEE ─────────────────────────────────────── -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="mtrack"></div>
+</div>
+
+<!-- ─── METRICS STRIP ─────────────────────────────────────── -->
+<div class="metrics-strip">
+  <div class="metrics-inner">
+    <div class="metric-block">
+      <div class="metric-num">50K+</div>
+      <div class="metric-lbl">Requests per second sustained</div>
+    </div>
+    <div class="metric-block">
+      <div class="metric-num">&lt;150ms</div>
+      <div class="metric-lbl">p99 latency achieved</div>
+    </div>
+    <div class="metric-block">
+      <div class="metric-num">2M+</div>
+      <div class="metric-lbl">Daily trades audited</div>
+    </div>
+    <div class="metric-block">
+      <div class="metric-num">99.95%</div>
+      <div class="metric-lbl">Platform uptime delivered</div>
+    </div>
+  </div>
+</div>
+
+<!-- ─── EXPERIENCE ─────────────────────────────────────────── -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Work Experience</p>
+      <h2 class="section-title">Where I've made<br/><em>an impact</em></h2>
+      <p class="section-desc">From scaling payment integrations across 40 countries to onboarding enterprise partners end-to-end.</p>
+    </div>
+
+    <div class="exp-list">
+
+      <!-- Inspire Brands -->
+      <div class="exp-card reveal">
+        <div class="exp-card-header">
+          <div class="exp-header-left">
+            <div class="exp-logo inspire">I</div>
+            <div>
+              <div class="exp-company">Inspire Brands</div>
+              <div class="exp-role">Sr. Solutions Engineer — Payments &amp; Platform Integration</div>
+            </div>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-period">Jul 2024 – Present</div>
+            <div class="exp-loc">Plano, TX</div>
+          </div>
+        </div>
+        <div class="exp-card-body">
+          <ul class="exp-bullets">
+            <li>Led post-sale technical consulting for <strong>Fiserv</strong> onboarding as payment processing partner across Sonic and BWW — authored API guides, runbooks, and code samples ensuring best-in-class go-live experience.</li>
+            <li>Served as primary technical advisor throughout implementation; defined solutions within partner constraints, resolved integration blockers, and co-owned go-live readiness reviews with broker ops and compliance.</li>
+            <li>Collaborated with presales and BD teams to scope novel payment features for strategic partners — led technical feature design sessions and contributed to platform roadmap prioritization.</li>
+            <li>Built self-serve integration experience (code samples, API reference docs, runbooks) that <strong>reduced partner support tickets</strong> by standardizing common patterns.</li>
+            <li>Designed REST/gRPC patterns with Redis, DynamoDB, and Kafka; cut <strong>duplicate orders by 99.9%</strong> with safe retries under 2s. Delivered compliance audit pipeline closing 5 audit findings, reducing T+1 mismatches to <strong>0.02%</strong>.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="tag accent">Post-Sale Consulting</span>
+            <span class="tag accent">Partner Onboarding</span>
+            <span class="tag">Java</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">REST/gRPC</span>
+            <span class="tag">Kafka</span>
+            <span class="tag">DynamoDB</span>
+            <span class="tag">Redis</span>
+            <span class="tag">AWS</span>
+            <span class="tag">PCI-DSS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cognizant -->
+      <div class="exp-card reveal d1">
+        <div class="exp-card-header">
+          <div class="exp-header-left">
+            <div class="exp-logo cognizant">C</div>
+            <div>
+              <div class="exp-company">Cognizant</div>
+              <div class="exp-role">Solutions Engineer — Streaming Platform</div>
+            </div>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-period">Jul 2022 – Dec 2022</div>
+            <div class="exp-loc">Chennai, India</div>
+          </div>
+        </div>
+        <div class="exp-card-body">
+          <ul class="exp-bullets">
+            <li>Acted as post-sale technical consultant for media partner integrations — documented requirements, defined integration solutions, and produced reference implementations <strong>adopted across all streaming partner onboardings</strong>.</li>
+            <li>Supported presales team with technical scoping; presented integration architecture to stakeholders, helping <strong>secure two new platform partnerships</strong>.</li>
+            <li>Scaled CDN routing to new regional markets via Lambda + CloudFront — cut <strong>rebuffer ratio by 38%</strong> and achieved <strong>99.9% live-event uptime</strong>.</li>
+            <li>Led Widevine/FairPlay DRM partner integration with mTLS + AWS KMS; reduced license fetch time by <strong>45%</strong> and delivered SOC 2 compliance.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="tag accent">Presales Support</span>
+            <span class="tag accent">Partner Consulting</span>
+            <span class="tag">Kafka Streams</span>
+            <span class="tag">DRM</span>
+            <span class="tag">Lambda</span>
+            <span class="tag">CloudFront</span>
+            <span class="tag">SOC 2</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Expedia -->
+      <div class="exp-card reveal d2">
+        <div class="exp-card-header">
+          <div class="exp-header-left">
+            <div class="exp-logo expedia">E</div>
+            <div>
+              <div class="exp-company">Expedia Group</div>
+              <div class="exp-role">Solutions Engineer — API Platform &amp; Partner Integrations</div>
+            </div>
+          </div>
+          <div class="exp-meta">
+            <div class="exp-period">Jan 2019 – Jul 2022</div>
+            <div class="exp-loc">Chennai, India</div>
+          </div>
+        </div>
+        <div class="exp-card-body">
+          <ul class="exp-bullets">
+            <li>Owned cross-border and multi-currency payment API integration lifecycle for <strong>Hotels.com across 40+ countries</strong> — defined OpenAPI contracts, wrote SDKs, code samples, and integration guides at <strong>99.95% uptime</strong>.</li>
+            <li>Technical liaison between presales, BD, PMs, and partner engineering — scoped novel API features for strategic partners and drove platform roadmap prioritization.</li>
+            <li>Collaborated with IMs and Engineers to troubleshoot complex API issues; improved integration documentation and internal processes, reducing <strong>MTTR by 60%</strong>.</li>
+            <li>Integrated A/B and bandit experimentation into partner-facing APIs — drove <strong>+6% conversion uplift</strong> and <strong>+10% CTR improvement</strong> across Hotels.com and Vrbo surfaces.</li>
+          </ul>
+          <div class="exp-tags">
+            <span class="tag accent">Cross-Border Payments</span>
+            <span class="tag accent">API Design</span>
+            <span class="tag">OpenAPI/Swagger</span>
+            <span class="tag">GraphQL</span>
+            <span class="tag">SageMaker</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">Resilience4j</span>
+            <span class="tag">OpenTelemetry</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── PROJECTS ───────────────────────────────────────────── -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Featured Projects</p>
+      <h2 class="section-title">Built to <em>solve real problems</em></h2>
+    </div>
+    <div class="grid-2">
+      <div class="proj-card reveal">
+        <div class="proj-icon">💳</div>
+        <div class="proj-name">Payment Integration Simulator</div>
+        <div class="proj-desc">Sandbox environment simulating multi-currency, cross-border payment API flows (auth, capture, refund, FX conversion) using Spring Boot and WireMock. Enabled partner teams to test end-to-end without live credentials.</div>
+        <div class="proj-metric-row">
+          <div class="proj-metric">−40%</div>
+          <div class="proj-metric-label">Partner onboarding validation time</div>
+        </div>
+        <div class="exp-tags" style="margin-top:16px;padding-top:16px;">
+          <span class="tag">Spring Boot</span><span class="tag">WireMock</span><span class="tag">Multi-currency</span><span class="tag">FX API</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal d1">
+        <div class="proj-icon">🤖</div>
+        <div class="proj-name">Partner Onboarding Automation</div>
+        <div class="proj-desc">Automated partner onboarding pipeline using Python, AWS Step Functions, and a self-serve developer portal. Automated credential provisioning, API contract validation, and sandbox setup.</div>
+        <div class="proj-metric-row">
+          <div class="proj-metric">3 days → 4 hrs</div>
+          <div class="proj-metric-label">Per-partner onboarding time</div>
+        </div>
+        <div class="exp-tags" style="margin-top:16px;padding-top:16px;">
+          <span class="tag">Python</span><span class="tag">AWS Step Functions</span><span class="tag">Developer Portal</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal d2">
+        <div class="proj-icon">🔍</div>
+        <div class="proj-name">RAG Document Q&amp;A System</div>
+        <div class="proj-desc">FAISS + GPT-2 semantic search pipeline over PDFs with a published integration API and reference implementation. Designed for downstream consumers with full code samples.</div>
+        <div class="proj-metric-row">
+          <div class="proj-metric">−40%</div>
+          <div class="proj-metric-label">Irrelevant responses vs. vanilla GPT-2</div>
+        </div>
+        <div class="exp-tags" style="margin-top:16px;padding-top:16px;">
+          <span class="tag">FAISS</span><span class="tag">GPT-2</span><span class="tag">RAG</span><span class="tag">REST API</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal d3">
+        <div class="proj-icon">🗄️</div>
+        <div class="proj-name">Distributed Key-Value Store</div>
+        <div class="proj-desc">Raft-based C++ replicated KV store with leader election and log replication. Linearizable reads/writes at high throughput across a 3-node cluster — built to demonstrate distributed systems fundamentals.</div>
+        <div class="proj-metric-row">
+          <div class="proj-metric">10K+</div>
+          <div class="proj-metric-label">Ops/sec · 3-node cluster</div>
+        </div>
+        <div class="exp-tags" style="margin-top:16px;padding-top:16px;">
+          <span class="tag">C++</span><span class="tag">Raft Consensus</span><span class="tag">Distributed Systems</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ─── SKILLS ─────────────────────────────────────────────── -->
+<section class="section skills-section" id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Technical Skills</p>
+      <h2 class="section-title">The full <em>toolkit</em></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-card-title">Solutions Engineering</div>
+        <div class="skill-chip-list">
+          <span class="skill-chip">Post-sale Consulting</span>
+          <span class="skill-chip">Partner Onboarding</span>
+          <span class="skill-chip">API Integration Design</span>
+          <span class="skill-chip">Technical Scoping</span>
+          <span class="skill-chip">SDK Authoring</span>
+          <span class="skill-chip">Presales Support</span>
+          <span class="skill-chip">Reference Implementations</span>
+        </div>
+      </div>
+      <div class="skill-card reveal d1">
+        <div class="skill-card-title">Languages &amp; Frameworks</div>
+        <div class="skill-chip-list">
+          <span class="skill-chip">Java</span>
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">TypeScript</span>
+          <span class="skill-chip">SQL</span>
+          <span class="skill-chip">Spring Boot</span>
+          <span class="skill-chip">REST / GraphQL / gRPC</span>
+          <span class="skill-chip">OpenAPI / Swagger</span>
+          <span class="skill-chip">Kafka</span>
+          <span class="skill-chip">React</span>
+        </div>
+      </div>
+      <div class="skill-card reveal d2">
+        <div class="skill-card-title">Payments &amp; Compliance</div>
+        <div class="skill-chip-list">
+          <span class="skill-chip">Fiserv</span>
+          <span class="skill-chip">Multi-currency</span>
+          <span class="skill-chip">Cross-border APIs</span>
+          <span class="skill-chip">PCI-DSS</span>
+          <span class="skill-chip">SOC 2</span>
+          <span class="skill-chip">mTLS</span>
+          <span class="skill-chip">Widevine / FairPlay</span>
+        </div>
+      </div>
+      <div class="skill-card reveal d3">
+        <div class="skill-card-title">Cloud &amp; Infrastructure</div>
+        <div class="skill-chip-list">
+          <span class="skill-chip">AWS ECS/EKS</span>
+          <span class="skill-chip">Lambda</span>
+          <span class="skill-chip">SageMaker</span>
+          <span class="skill-chip">CloudFront</span>
+          <span class="skill-chip">Route 53</span>
+          <span class="skill-chip">KMS</span>
+          <span class="skill-chip">Redis</span>
+          <span class="skill-chip">DynamoDB</span>
+          <span class="skill-chip">Docker</span>
+          <span class="skill-chip">Kubernetes</span>
+          <span class="skill-chip">Postman</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── EDUCATION ──────────────────────────────────────────── -->
+<section class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Education</p>
+      <h2 class="section-title">Academic <em>background</em></h2>
+    </div>
+    <div class="edu-card reveal">
+      <div class="edu-icon">🎓</div>
+      <div>
+        <div class="edu-school">Lindsey Wilson College</div>
+        <div class="edu-degree">Master of Science in Information Technology Management</div>
+        <div class="edu-meta">January 2023 – May 2025 &nbsp;·&nbsp; Nashville, TN</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ────────────────────────────────────────────── -->
+<section class="contact-section" id="contact">
+  <p class="contact-label reveal">Let's connect</p>
+  <h2 class="contact-title reveal">Ready to build<br/>something great?</h2>
+  <p class="contact-sub reveal">Open to Solutions Engineering, Partner Engineering, and Technical Consulting roles.</p>
+  <div class="contact-btns reveal">
+    <a href="mailto:vishrohan22@gmail.com" class="btn btn-coral">✉ vishrohan22@gmail.com</a>
+    <a href="https://linkedin.com/in/vishwanath-rohan" class="btn btn-secondary" target="_blank" style="background:rgba(255,255,255,0.07);color:#fff;border-color:rgba(255,255,255,0.2);">in LinkedIn ↗</a>
+  </div>
+  <div class="contact-info">
+    <div class="contact-item">📞 +1 (945) 265-3572</div>
+    <div class="contact-item">📍 Plano, TX</div>
+    <div class="contact-item">💼 5+ Years Experience</div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <span class="footer-copy">© 2025 Rohan Vishwanath · All rights reserved</span>
+  <div class="footer-links">
+    <a href="mailto:vishrohan22@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/vishwanath-rohan" target="_blank">LinkedIn</a>
+    <a href="tel:+19452653572">Phone</a>
+  </div>
+</footer>
+
+<!-- ─── SCRIPTS ────────────────────────────────────────────── -->
+<script>
+// Marquee
+const skills = [
+  'Java','Spring Boot','Kafka','Redis','Kubernetes','AWS ECS/EKS',
+  'REST/gRPC/GraphQL','OpenAPI','Fiserv','Multi-currency Payments',
+  'PCI-DSS','SOC 2','Partner Onboarding','Presales Support',
+  'Post-sale Consulting','API Design','DynamoDB','Docker','Postman','OpenTelemetry'
+];
+const track = document.getElementById('mtrack');
+[...skills, ...skills].forEach((s, i) => {
+  const el = document.createElement('div');
+  el.className = 'm-pill';
+  el.innerHTML = `<span class="m-dot"></span>${s}`;
+  track.appendChild(el);
+});
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
